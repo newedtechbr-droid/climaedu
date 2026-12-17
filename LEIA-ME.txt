@@ -1,0 +1,26 @@
+ATUALIZAÇÃO DO CLIMAEDU.COM: FOTO DO TOPO + SEÇÃO PLANCON VIVO EM REDE
+
+O que muda na página inicial:
+1. Foto do topo: servidor da Defesa Civil anotando durante o evento (sem nome de município).
+2. Nova seção logo abaixo do topo: "Seu PLANCON existe. Sua equipe sabe executá-lo?",
+   com botões "Peça a proposta" (vai para planconvivoemrede.climaedu.com) e "Falar no WhatsApp".
+Nenhuma outra página muda. Veja as prévias nesta pasta.
+
+ARQUIVOS (4):
+   src/routes/index.tsx          (substitui o atual)
+   src/assets/hero-field.jpg     (substitui o atual)
+   src/assets/plancon-palestra.jpg  (novo)
+   src/assets/plancon-logo.png      (novo)
+
+COMO SUBIR (pelo site do GitHub, uns 3 minutos)
+1. Abra github.com/newedtechbr-droid/climaedu (página inicial do repositório).
+2. Clique em "Add file" > "Upload files".
+3. Arraste a PASTA "src" desta pasta (a pasta inteira, não os arquivos soltos).
+   O GitHub mantém as subpastas e substitui os arquivos de mesmo nome.
+4. Confira se aparecem os 4 arquivos listados acima.
+5. Em "Commit changes", escreva: Adiciona seção PLANCON Vivo em Rede na home
+6. Clique em "Commit changes".
+7. A Cloudflare publica sozinha se estiver ligada ao GitHub. Confira climaedu.com em alguns minutos.
+   Se não mudar, quem cuida do site precisa rodar o deploy.
+
+SE DER ERRO NO SITE: no GitHub, abra "Commits", clique no commit acima e use "Revert" para voltar.
