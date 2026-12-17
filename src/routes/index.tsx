@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import heroImage from "@/assets/hero-field.jpg";
 import viposaLogo from "@/assets/partners/viposa.png";
+import planconFoto from "@/assets/plancon-palestra.jpg";
+import planconLogo from "@/assets/plancon-logo.png";
 import { faqGeral } from "@/data/conteudo";
 import {
   FaqList,
@@ -11,8 +13,14 @@ import {
   ui,
 } from "@/components/brand";
 
+const PLANCON_URL =
+  "https://planconvivoemrede.climaedu.com/?utm_source=climaedu&utm_medium=site&utm_content=secao";
+const WHATSAPP_URL =
+  "https://wa.me/5548991606518?text=" +
+  encodeURIComponent("Olá! Vim pelo site da CLIMAEDU e quero saber sobre o PLANCON Vivo em Rede.");
+
 const pagePublished = "2026-04-19";
-const pageModified = "2026-11-23";
+const pageModified = "2026-12-17";
 const title = "CLIMAEDU | Resiliência climática, setor por setor";
 const description =
   "Capacitação em resiliência climática para prefeituras e indústrias, a partir do plano de cada organização, com o conhecimento registrado na instituição.";
@@ -107,6 +115,59 @@ function Index() {
           style={{ backgroundImage: `url(${heroImage})` }}
         />
       </header>
+
+      <section id="plancon-vivo-em-rede" className="bg-surface py-16 md:py-20">
+        <div className="container-brand grid items-center gap-10 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+          <div>
+            <img
+              src={planconLogo}
+              alt="PLANCON Vivo em Rede"
+              className="h-14 w-auto md:h-16"
+              loading="lazy"
+            />
+            <p className={`${ui.eyebrow} mt-6`}>Para municípios de Santa Catarina</p>
+            <h2 className={ui.h2}>Seu PLANCON existe. Sua equipe sabe executá-lo?</h2>
+            <p className={ui.intro}>
+              Capacitação contínua para a Defesa Civil e as secretarias do município, feita a partir
+              do plano que vocês já têm.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {[
+                "Cada área aprende o seu papel no plano e como agir em cada nível de alerta",
+                "Evidências organizadas para o relatório mensal à Defesa Civil estadual",
+                "Troca de equipe ou de gestão não zera o preparo",
+              ].map((item) => (
+                <li key={item} className="flex gap-3 text-[18px] text-foreground/85">
+                  <Check size={22} className="mt-0.5 shrink-0 text-primary" aria-hidden />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[16px] text-foreground/70">
+              Contratação pela EGEM, individual ou coletiva pelas Associações de Municípios.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={PLANCON_URL} className={ui.btn}>
+                Peça a proposta <ArrowRight size={18} />
+              </a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={ui.btnGhost}>
+                Falar no WhatsApp
+              </a>
+            </div>
+          </div>
+          <figure>
+            <img
+              src={planconFoto}
+              alt="Apresentação do PLANCON no evento Municípios Preparados"
+              className="aspect-[4/3] w-full rounded-2xl rounded-tl-[120px] border-l-[12px] border-primary-dark object-cover"
+              loading="lazy"
+            />
+            <figcaption className="mt-3 text-[15px] text-foreground/65">
+              Evento Municípios Preparados, dezembro de 2026.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
       <MetodologiaResumo />
 
